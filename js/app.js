@@ -40,6 +40,11 @@
     $('[data-step="1"]', $("#bookForm")).setAttribute("aria-label", t("a.pmore"));
     $('[data-step="-1"]', $("#bookForm")).setAttribute("aria-label", t("a.pless"));
     $("#cats").setAttribute("aria-label", t("a.cats"));
+    const rib = t("ribbon");
+    if (Array.isArray(rib)) {
+      const group = `<span class="ribbon__g">${rib.map((w) => `<span>${esc(w)}</span><svg class="ribbon__bean"><use href="#i-bean"/></svg>`).join("")}</span>`;
+      $("#ribbon").innerHTML = group + group;
+    }
     renderMenu();
     renderCart();
   }
@@ -49,6 +54,43 @@
     store.set("romeros.lang", lang);
     applyLang();
   });
+
+  /* ---------- Íconos de categoría (trazo, estilo del logo) ---------- */
+  const CAT_ICONS = {
+    desayunos: '<path d="M11 30a13 13 0 0 1 26 0"/><path d="M24 9v4M11.5 14.5l2.8 2.8M36.5 14.5l-2.8 2.8M5 30h38"/><path d="M7 37c8-4 15-4 21 0s11 4 13 2"/>',
+    almuerzos: '<circle cx="25" cy="26" r="11"/><circle cx="25" cy="26" r="6.5"/><path d="M7 10v9a3 3 0 0 0 3 3v16M10 10v8M13 10v9a3 3 0 0 1-3 3"/><path d="M42 10c-3 2-4 7-4 12h4v16"/>',
+    cenas: '<path d="M30 8a13 13 0 1 0 10 21A11 11 0 0 1 30 8z"/><path d="M13 10l1.2 2.6 2.8 1.2-2.8 1.2L13 18l-1.2-3L9 13.8l2.8-1.2z"/><path d="M5 41c8-4 13-4 19 0s13 4 19 0"/>',
+    antojitos: '<ellipse cx="24" cy="29" rx="18" ry="6"/><path d="M6 29v3c0 3.3 8 6 18 6s18-2.7 18-6v-3"/><ellipse cx="24" cy="26" rx="9" ry="3"/><g class="steam"><path d="M18 17c0-2.5 2.5-2.5 2.5-5"/><path d="M24 18c0-2.5 2.5-2.5 2.5-5"/><path d="M30 17c0-2.5 2.5-2.5 2.5-5"/></g>',
+    calientes: '<path d="M10 21h24v7a12 12 0 0 1-24 0z"/><path d="M34 23h3a4 4 0 0 1 0 8h-4"/><path d="M8 42h28"/><g class="steam"><path d="M16 16c0-3 3-3 3-6"/><path d="M22 16c0-3 3-3 3-6"/><path d="M28 16c0-3 3-3 3-6"/></g>',
+    frias: '<path d="M12 12h24l-3 30H15z"/><path d="M13.6 21h20.8"/><rect x="17.5" y="25" width="6" height="6" rx="1" transform="rotate(-10 20.5 28)"/><rect x="25" y="29" width="5" height="5" rx="1" transform="rotate(12 27.5 31.5)"/><path d="M27 12l6-8h6"/>'
+  };
+  const catIcon = (id) => CAT_ICONS[id]
+    ? `<svg viewBox="0 0 48 48" class="cat__svg">${CAT_ICONS[id]}</svg>`
+    : `<svg class="cat__svg cat__svg--bean"><use href="#i-bean"/></svg>`;
+
+  /* ---------- Entradas al hacer scroll (una sola vez) ---------- */
+  const reveal = (() => {
+    let io = null;
+    const show = (el) => el.classList.add("is-in");
+    function scan(root = document, instant = false) {
+      const els = $$("[data-reveal]:not(.is-in)", root);
+      if (instant || !("IntersectionObserver" in window)) { els.forEach(show); return; }
+      if (!io) io = new IntersectionObserver((en) => en.forEach((x) => {
+        if (x.isIntersecting) { show(x.target); io.unobserve(x.target); }
+      }), { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+      els.forEach((el) => io.observe(el));
+    }
+    return { scan };
+  })();
+  let menuRendered = false;
+
+  /* Las animaciones en bucle solo corren mientras se ven (ahorra cuadros y batería) */
+  const live = (() => {
+    const io = "IntersectionObserver" in window
+      ? new IntersectionObserver((en) => en.forEach((x) => x.target.classList.toggle("is-live", x.isIntersecting)))
+      : null;
+    return (root = document) => $$(".hero__art, .ribbon, .cat__ic, .feat__ic, .route", root).forEach((el) => io ? io.observe(el) : el.classList.add("is-live"));
+  })();
 
   /* ---------- Menú ---------- */
   const imgSet = (p) =>
@@ -81,11 +123,15 @@
       const items = c.items || [];
       const photos = (c.photos || []).slice(0, 2);
       return `<section class="cat" id="cat-${c.id}" aria-labelledby="h-${c.id}">
-        <div class="cat__head">
-          <svg class="cat__bean" aria-hidden="true"><use href="#i-bean"/></svg>
-          <h3 id="h-${c.id}">${esc(c[lang] || c.es)}</h3>
+        <div class="cat__head" data-reveal>
+          <span class="cat__ic" aria-hidden="true">${catIcon(c.id)}</span>
+          <div class="cat__title">
+            <h3 id="h-${c.id}">${esc(c[lang] || c.es)}</h3>
+            ${items.length ? `<p class="cat__count">${items.length} ${t(items.length === 1 ? "menu.count1" : "menu.countN")}</p>` : ""}
+          </div>
+          <svg class="cat__rows" aria-hidden="true" preserveAspectRatio="none"><use href="#rows"/></svg>
         </div>
-        ${photos.length ? `<div class="cat__photos cat__photos--${photos.length}">${photos.map((p) => `<figure class="ph">${imgSet(p)}</figure>`).join("")}</div>` : ""}
+        ${photos.length ? `<div class="cat__photos cat__photos--${photos.length}">${photos.map((p, i) => `<figure class="ph" data-reveal="photo" style="--d:${i * 120}ms">${imgSet(p)}</figure>`).join("")}</div>` : ""}
         ${items.length ? `<ul class="dishes">${items.map((it) => `
           <li class="dish" data-id="${it.id}">
             <div class="dish__txt">
@@ -103,6 +149,9 @@
     $("#cats").hidden = MENU.length === 0;
 
     observeCats();
+    reveal.scan(body, menuRendered);
+    live(body);
+    menuRendered = true;
     parallax.refresh();
   }
 
@@ -409,6 +458,9 @@
   onScroll();
 
   /* ---------- Arranque ---------- */
+  $(".ribbon").addEventListener("click", (e) => e.currentTarget.classList.toggle("is-paused"));
   applyLang();
+  reveal.scan();
+  live();
   requestAnimationFrame(() => document.documentElement.classList.add("is-ready"));
 })();

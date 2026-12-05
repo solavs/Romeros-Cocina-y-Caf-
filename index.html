@@ -35,10 +35,10 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/img/photo-f21217991-960.webp" imagesrcset="assets/img/photo-f21217991-500.webp 500w, assets/img/photo-f21217991-960.webp 960w, assets/img/photo-f21217991-1280.webp 1280w" imagesizes="(max-width: 899px) 140vw, 760px">
 <link rel="stylesheet" href="css/styles.css">
-<script>document.documentElement.classList.add("m-enter");</script>
+<script>document.documentElement.classList.add("m-enter","rv");</script>
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Restaurant","name":"Romeros Cocina y Café","servesCuisine":"Salvadoreña","telephone":"+50360264306","address":{"@type":"PostalAddress","addressLocality":"San Ignacio","addressRegion":"Chalatenango","addressCountry":"SV"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.5","reviewCount":"63"},"url":"https://escobarnet-software.github.io/Romeros-Cocina-y-Cafe/"}
+{"@context":"https://schema.org","@type":"Restaurant","name":"Romeros Cocina y Café","servesCuisine":"Salvadoreña","telephone":"+50360264306","address":{"@type":"PostalAddress","addressLocality":"San Ignacio","addressRegion":"Chalatenango","addressCountry":"SV"},"url":"https://escobarnet-software.github.io/Romeros-Cocina-y-Cafe/"}
 </script>
 </head>
 <body>
@@ -70,6 +70,14 @@
         <path d="M51.5 19.5c-4.6 4.4-5.4 9.2-2.4 14.6 2.9 5.2 2.2 10.3-2.4 15.2" fill="none" stroke="#3a2214" stroke-width="2.6" stroke-linecap="round"/>
       </g>
       <circle cx="50" cy="50" r="46" fill="none" stroke="#141414" stroke-width="3"/>
+    </symbol>
+    <!-- Rama de cafeto: hojas y cerezas -->
+    <symbol id="sprig" viewBox="0 0 160 160">
+      <path d="M18 150 C 46 118, 70 86, 92 60 S 132 18, 148 10" fill="none" stroke="#5b3a22" stroke-width="3.2" stroke-linecap="round"/>
+      <g fill="#3e8e41"><path d="M44 118c-6-16 2-30 20-34-2 16-8 28-20 34z"/><path d="M50 112c16 2 28 12 30 28-16-2-27-12-30-28z" fill="#2e6e31"/><path d="M78 76c-4-17 6-30 24-31-3 16-11 27-24 31z"/><path d="M84 72c16 4 26 15 26 31-16-4-25-15-26-31z" fill="#2e6e31"/><path d="M112 38c-2-15 8-26 24-26-3 14-11 23-24 26z"/><path d="M117 36c14 4 22 14 21 28-14-4-21-14-21-28z" fill="#2e6e31"/></g>
+      <g fill="none" stroke="#f7f2e9" stroke-width="1.2" stroke-linecap="round" opacity=".55"><path d="M46 114l14-24"/><path d="M54 114l20 20"/><path d="M80 72l16-22"/><path d="M88 72l18 24"/><path d="M114 35l16-18"/><path d="M120 37l14 20"/></g>
+      <g><circle cx="66" cy="98" r="6.5" fill="#a13a24"/><circle cx="74" cy="104" r="6" fill="#7e2c1b"/><circle cx="62" cy="108" r="5.5" fill="#b8492c"/><circle cx="100" cy="62" r="6" fill="#a13a24"/><circle cx="106" cy="70" r="5.5" fill="#7e2c1b"/><circle cx="130" cy="30" r="5" fill="#b8492c"/></g>
+      <g fill="#fff" opacity=".45"><circle cx="64" cy="96" r="1.6"/><circle cx="98" cy="60" r="1.6"/><circle cx="60" cy="106" r="1.3"/></g>
     </symbol>
     <!-- Surcos sueltos del cafetal, para separadores y capas del parallax -->
     <symbol id="rows" viewBox="0 0 400 120" preserveAspectRatio="none">
@@ -117,10 +125,10 @@
         </div>
         <h1 id="hero-title" class="hero__title" data-e="2" data-i18n="hero.title">Cocina casera y buen café en San Ignacio, Chalatenango</h1>
         <p class="hero__lead" data-e="3" data-i18n="hero.lead">Desayunos, almuerzos, cenas y antojitos hechos al momento, con café caliente o un fresco bien frío.</p>
-        <a class="rating" data-e="3" href="https://www.google.com/maps/search/?api=1&amp;query=Romeros+Cocina+y+Caf%C3%A9+San+Ignacio+Chalatenango" target="_blank" rel="noopener">
+        <p class="rating" data-e="3">
           <span class="stars" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="half"><use href="#i-star"/></svg></span>
-          <span><strong>4.5</strong> <span data-i18n="hero.rating">en Google · 63 reseñas</span></span>
-        </a>
+          <span><strong>4.5</strong> <span data-i18n="hero.rating">de nuestros clientes</span></span>
+        </p>
         <div class="hero__actions" data-e="4">
           <a class="btn btn--primary" href="#menu" data-i18n="hero.cta1">Ver el menú</a>
           <a class="btn btn--line" href="https://wa.me/50360264306" target="_blank" rel="noopener" id="heroWa"><svg aria-hidden="true"><use href="#i-wa"/></svg><span data-i18n="hero.cta2">Pedir por WhatsApp</span></a>
@@ -135,6 +143,14 @@
           <div class="disc__rows" data-speed="-0.08"><svg><use href="#rows"/></svg></div>
           <div class="disc__ring"></div>
         </div>
+        <div class="stamp" data-speed="-0.16">
+          <svg class="stamp__base" viewBox="0 0 200 200"><circle cx="100" cy="100" r="96" fill="#f7f2e9"/><circle cx="100" cy="100" r="92" fill="none" stroke="#1c1712" stroke-width="2"/><circle cx="100" cy="100" r="56" fill="none" stroke="#1c1712" stroke-width="1.2" stroke-dasharray="2 5"/><use href="#i-bean" x="76" y="72" width="48" height="56" class="stamp__bean"/></svg>
+          <svg class="stamp__ring" viewBox="0 0 200 200">
+            <defs><path id="stampPath" d="M100 100 m-74 0 a74 74 0 1 1 148 0 a74 74 0 1 1 -148 0"/></defs>
+            <text><textPath href="#stampPath" data-i18n="stamp">COCINA CASERA • CAFÉ DE MONTAÑA • SAN IGNACIO • </textPath></text>
+          </svg>
+        </div>
+        <svg class="sprig sprig--hero" data-speed="-0.22"><use href="#sprig"/></svg>
         <svg class="bean bean--a" data-speed="-0.28"><use href="#i-bean"/></svg>
         <svg class="bean bean--b" data-speed="-0.18"><use href="#i-bean"/></svg>
         <svg class="bean bean--c" data-speed="-0.36"><use href="#i-bean"/></svg>
@@ -142,10 +158,12 @@
     </div>
   </section>
 
+  <div class="ribbon" aria-hidden="true"><div class="ribbon__track" id="ribbon"></div></div>
+
   <!-- MENÚ -->
   <section class="menu" id="menu" aria-labelledby="menu-title">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head" data-reveal>
         <h2 id="menu-title" data-i18n="menu.title">Nuestro menú</h2>
         <p class="sec-head__side" data-i18n="menu.side">Toque «Agregar», arme su pedido y lo enviamos por WhatsApp.</p>
       </div>
@@ -162,13 +180,19 @@
     <svg class="divider" aria-hidden="true"><use href="#rows"/></svg>
     <div class="wrap book__grid">
       <div class="book__copy">
-        <h2 id="book-title" data-i18n="book.title">Reserve su mesa</h2>
+        <h2 id="book-title" data-i18n="book.title" data-reveal>Reserve su mesa</h2>
         <p class="book__lead" data-i18n="book.lead">Díganos cuándo vienen y cuántos son. Le confirmamos por WhatsApp.</p>
-        <figure class="book__photo" aria-hidden="true">
+        <ol class="steps">
+          <li data-reveal style="--d:0ms"><span class="steps__n">1</span><span data-i18n="book.s1">Elija fecha, hora y personas</span></li>
+          <li data-reveal style="--d:90ms"><span class="steps__n">2</span><span data-i18n="book.s2">Envíe el mensaje por WhatsApp</span></li>
+          <li data-reveal style="--d:180ms"><span class="steps__n">3</span><span data-i18n="book.s3">Le confirmamos su mesa</span></li>
+        </ol>
+        <figure class="book__photo" aria-hidden="true" data-reveal="photo">
           <img src="assets/img/photo-f187311878-500.webp" srcset="assets/img/photo-f187311878-500.webp 500w, assets/img/photo-f187311878-960.webp 960w" sizes="(max-width: 899px) 100vw, 360px" width="500" height="746" alt="" loading="lazy" decoding="async" data-speed="0.06">
         </figure>
       </div>
-      <form class="form" id="bookForm" novalidate>
+      <form class="form" id="bookForm" novalidate data-reveal>
+        <svg class="sprig sprig--form" aria-hidden="true"><use href="#sprig"/></svg>
         <div class="field">
           <label for="bName" data-i18n="f.name">Su nombre</label>
           <input id="bName" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" required maxlength="60">
@@ -207,20 +231,33 @@
   <!-- NOSOTROS -->
   <section class="about" id="nosotros" aria-labelledby="about-title">
     <div class="wrap">
-      <div class="about__head">
+      <div class="about__head" data-reveal>
         <h2 id="about-title" data-i18n="about.title">Un rincón de San Ignacio</h2>
         <p class="about__lead" data-i18n="about.lead">Entre cerros verdes y cafetales de Chalatenango, servimos comida de casa y café de montaña. Aquí se viene a desayunar sin prisa, a almorzar con la familia y a cerrar el día con unas pupusas.</p>
       </div>
       <div class="about__wall">
-        <figure class="ph ph--a"><img data-speed="0.07" src="assets/img/photo-f28352536-960.webp" srcset="assets/img/photo-f28352536-500.webp 500w, assets/img/photo-f28352536-960.webp 960w" sizes="(max-width: 899px) 100vw, 70vw" width="960" height="640" alt="Casa de adobe con techo de teja en San Ignacio, Chalatenango" loading="lazy" decoding="async"></figure>
-        <figure class="ph ph--b"><img data-speed="-0.05" src="assets/img/photo-f165623109-500.webp" width="500" height="667" alt="Cafeto con granos verdes" loading="lazy" decoding="async"></figure>
-        <figure class="ph ph--c"><img data-speed="0.1" src="assets/img/photo-f28352535-960.webp" srcset="assets/img/photo-f28352535-500.webp 500w, assets/img/photo-f28352535-960.webp 960w" sizes="(max-width: 899px) 92vw, 50vw" width="960" height="640" alt="Calle de casas con corredor y techo de teja en San Ignacio" loading="lazy" decoding="async"></figure>
-        <figure class="ph ph--d"><img data-speed="-0.04" src="assets/img/photo-f164942725-500.webp" width="500" height="667" alt="Cocina de leña tradicional salvadoreña" loading="lazy" decoding="async"></figure>
+        <figure class="ph ph--a" data-reveal="photo" style="--d:0ms"><img data-speed="0.07" src="assets/img/photo-f28352536-960.webp" srcset="assets/img/photo-f28352536-500.webp 500w, assets/img/photo-f28352536-960.webp 960w" sizes="(max-width: 899px) 100vw, 70vw" width="960" height="640" alt="Casa de adobe con techo de teja en San Ignacio, Chalatenango" loading="lazy" decoding="async"></figure>
+        <figure class="ph ph--b" data-reveal="photo" style="--d:120ms"><img data-speed="-0.05" src="assets/img/photo-f165623109-500.webp" width="500" height="667" alt="Cafeto con granos verdes" loading="lazy" decoding="async"></figure>
+        <figure class="ph ph--c" data-reveal="photo" style="--d:200ms"><img data-speed="0.1" src="assets/img/photo-f28352535-960.webp" srcset="assets/img/photo-f28352535-500.webp 500w, assets/img/photo-f28352535-960.webp 960w" sizes="(max-width: 899px) 92vw, 50vw" width="960" height="640" alt="Calle de casas con corredor y techo de teja en San Ignacio" loading="lazy" decoding="async"></figure>
+        <figure class="ph ph--d" data-reveal="photo" style="--d:280ms"><img data-speed="-0.04" src="assets/img/photo-f164942725-500.webp" width="500" height="667" alt="Cocina de leña tradicional salvadoreña" loading="lazy" decoding="async"></figure>
       </div>
-      <ul class="about__facts">
-        <li><svg aria-hidden="true"><use href="#i-bean"/></svg><span data-i18n="about.f1">Comida casera, hecha al momento</span></li>
-        <li><svg aria-hidden="true"><use href="#i-bean"/></svg><span data-i18n="about.f2">Café caliente y bebidas frías</span></li>
-        <li><svg aria-hidden="true"><use href="#i-bean"/></svg><span data-i18n="about.f3">Para comer aquí, llevar o a domicilio</span></li>
+      <p class="pull" data-reveal><span class="pull__mark" aria-hidden="true"><svg><use href="#i-bean"/></svg></span><span data-i18n="about.pull">Del comal a su mesa, con el café recién hecho.</span></p>
+      <ul class="feats">
+        <li class="feat" data-reveal style="--d:0ms">
+          <span class="feat__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path class="flame" d="M24 7c4 6 10 9 10 17a10 10 0 0 1-20 0c0-5 3-7 4-11 2 3 3 4 6 5-1-4-1-7 0-11z"/><path d="M8 41h32M12 41l2-5h20l2 5"/></svg></span>
+          <h3 data-i18n="about.f1">Comida casera, hecha al momento</h3>
+          <p data-i18n="about.f1t">Recetas de casa salvadoreña, del desayuno a la cena.</p>
+        </li>
+        <li class="feat" data-reveal style="--d:110ms">
+          <span class="feat__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 20h24v8a12 12 0 0 1-24 0z"/><path d="M34 22h3a4 4 0 0 1 0 8h-4"/><path d="M8 42h28"/><g class="steam"><path d="M16 15c0-3 3-3 3-6"/><path d="M22 15c0-3 3-3 3-6"/><path d="M28 15c0-3 3-3 3-6"/></g></svg></span>
+          <h3 data-i18n="about.f2">Café caliente y bebidas frías</h3>
+          <p data-i18n="about.f2t">Café de olla para la mañana, horchata y frescos para el calor.</p>
+        </li>
+        <li class="feat" data-reveal style="--d:220ms">
+          <span class="feat__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 17h28l-2 25H12z"/><path d="M18 21v-6a6 6 0 0 1 12 0v6"/><path d="M19 31l4 4 7-8"/></svg></span>
+          <h3 data-i18n="about.f3">Para comer aquí, llevar o a domicilio</h3>
+          <p data-i18n="about.f3t">Arme su pedido aquí mismo y lo coordinamos por WhatsApp.</p>
+        </li>
       </ul>
     </div>
   </section>
@@ -229,27 +266,65 @@
   <section class="visit" id="visitenos" aria-labelledby="visit-title">
     <div class="visit__bg" data-speed="0.08" aria-hidden="true"><svg><use href="#rows"/></svg></div>
     <div class="wrap">
-      <h2 id="visit-title" data-i18n="visit.title">Horario y ubicación</h2>
-      <p class="type-moment"><svg aria-hidden="true"><use href="#i-pin"/></svg>San Ignacio, <span class="nb">Chalatenango</span></p>
+      <h2 id="visit-title" data-i18n="visit.title" data-reveal>Horario y ubicación</h2>
+      <p class="type-moment" data-reveal style="--d:80ms"><svg aria-hidden="true"><use href="#i-pin"/></svg>San Ignacio, <span class="nb">Chalatenango</span></p>
       <div class="visit__grid">
-        <div class="visit__card">
-          <h3 data-i18n="visit.hours">Horario</h3>
-          <p data-i18n="visit.hoursText">Escríbanos por WhatsApp y le confirmamos el horario del día.</p>
-          <a class="link" href="https://wa.me/50360264306?text=Buen%20d%C3%ADa%2C%20%C2%BFqu%C3%A9%20horario%20tienen%20hoy%3F" target="_blank" rel="noopener"><span data-i18n="visit.ask">Preguntar el horario</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </div>
-        <div class="visit__card">
-          <h3 data-i18n="visit.how">Cómo llegar</h3>
-          <p data-i18n="visit.howText">Busque «Romeros Cocina y Café» en su aplicación de mapas.</p>
-          <div class="visit__btns">
-            <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&amp;query=Romeros+Cocina+y+Caf%C3%A9+San+Ignacio+Chalatenango" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pin"/></svg>Google Maps</a>
-            <a class="btn btn--line" href="https://waze.com/ul?q=Romeros%20Cocina%20y%20Caf%C3%A9%20San%20Ignacio&amp;navigate=yes" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-arrow"/></svg>Waze</a>
+        <article class="route" data-reveal id="route">
+          <div class="route__map" aria-hidden="true">
+            <svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMid slice">
+              <rect width="600" height="340" fill="#e7eedc"/>
+              <path d="M0 210 C 90 150, 170 160, 250 120 S 420 40, 600 70 V 340 H 0 Z" fill="#d5e3c4"/>
+              <path d="M0 260 C 110 210, 210 230, 320 190 S 500 140, 600 160 V 340 H 0 Z" fill="#c3d8ae"/>
+              <path d="M0 300 C 120 270, 240 290, 360 262 S 520 230, 600 246 V 340 H 0 Z" fill="#aecb96"/>
+              <g fill="none" stroke="#9fbf86" stroke-width="1.4" opacity=".8"><path d="M330 40 C 380 30, 440 36, 480 60"/><path d="M300 62 C 360 48, 440 54, 500 84"/><path d="M60 120 C 110 104, 160 108, 200 126"/></g>
+              <path d="M-10 318 C 80 300, 120 250, 200 250 S 300 300, 380 280 S 520 200, 610 214" fill="none" stroke="#9cc6d8" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+              <path class="route__road" d="M-10 120 C 70 140, 120 200, 200 196 S 300 140, 360 168 S 420 214, 452 176" fill="none" stroke="#fffdf8" stroke-width="14" stroke-linecap="round"/>
+              <path class="route__line" pathLength="1" d="M-10 120 C 70 140, 120 200, 200 196 S 300 140, 360 168 S 420 214, 452 176" fill="none" stroke="#2e6e31" stroke-width="4" stroke-linecap="round"/>
+              <g fill="#3e8e41"><circle cx="96" cy="236" r="9"/><circle cx="110" cy="230" r="7"/><circle cx="520" cy="110" r="8"/><circle cx="534" cy="116" r="6"/><circle cx="270" cy="96" r="7"/><circle cx="560" cy="270" r="10"/><circle cx="40" cy="170" r="7"/></g>
+              <g fill="#2e6e31"><circle cx="102" cy="244" r="6"/><circle cx="526" cy="122" r="6"/><circle cx="572" cy="276" r="7"/></g>
+              <g transform="translate(540 44)" fill="none" stroke="#1c1712" stroke-width="1.5"><circle r="16" fill="#f7f2e9"/><path d="M0-10 4 2 0 0-4 2z" fill="#1c1712"/></g>
+              <text x="540" y="78" text-anchor="middle" font-family="Poppins, sans-serif" font-size="11" font-weight="600" fill="#1c1712">N</text>
+              <g class="route__pin" transform="translate(452 176)">
+                <circle class="route__pulse" r="18" fill="#2e6e31" opacity=".25"/>
+                <circle class="route__pulse route__pulse--2" r="18" fill="#2e6e31" opacity=".25"/>
+                <path d="M0 0 C -14 -16, -22 -26, -22 -40 a22 22 0 0 1 44 0 C 22 -26, 14 -16, 0 0 Z" fill="#1d4620"/>
+                <circle cy="-40" r="14" fill="#f7f2e9"/>
+                <use href="#i-bean" x="-8" y="-50" width="16" height="20" style="color:#7a4a2b;--bean-crease:#f7f2e9"/>
+              </g>
+              <g transform="translate(330 248)"><rect x="-4" y="-26" width="174" height="56" rx="12" fill="#fffdf8" opacity=".95"/><text x="12" y="-2" font-family="'DM Serif Display', Georgia, serif" font-size="22" fill="#1c1712">Romeros</text><text x="12" y="18" font-family="Poppins, sans-serif" font-size="12" fill="#4a4036">San Ignacio, Chalatenango</text></g>
+            </svg>
           </div>
-        </div>
-        <div class="visit__card">
-          <h3 data-i18n="visit.contact">Contacto</h3>
-          <p><a class="link link--plain" href="https://wa.me/50360264306" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>+503 6026-4306</a></p>
-          <p><a class="link link--plain" href="https://www.facebook.com/people/Romeros-Restaurante-y-Cafe/100063767401736/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Romeros Restaurante y Cafe</a></p>
-          <p class="visit__rate"><svg aria-hidden="true"><use href="#i-star"/></svg><strong>4.5</strong>&nbsp;<span data-i18n="hero.rating">en Google · 63 reseñas</span></p>
+          <div class="route__body">
+            <h3 data-i18n="visit.how">Cómo llegar</h3>
+            <p data-i18n="visit.howText">Abra la ruta en su aplicación favorita; le lleva hasta nuestra puerta.</p>
+            <div class="apps">
+              <a class="app" href="https://www.google.com/maps/search/?api=1&amp;query=Romeros+Cocina+y+Caf%C3%A9+San+Ignacio+Chalatenango" target="_blank" rel="noopener">
+                <img class="app__ic" src="assets/icons/google-maps.svg" alt="" width="28" height="40">
+                <span class="app__txt"><span class="app__k" data-i18n="visit.open">Abrir en</span><span class="app__n">Google Maps</span></span>
+                <svg class="app__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+              <a class="app" href="https://waze.com/ul?q=Romeros%20Cocina%20y%20Caf%C3%A9%20San%20Ignacio&amp;navigate=yes" target="_blank" rel="noopener">
+                <span class="app__ic app__ic--waze"><img src="assets/icons/waze.svg" alt="" width="30" height="30"></span>
+                <span class="app__txt"><span class="app__k" data-i18n="visit.open">Abrir en</span><span class="app__n">Waze</span></span>
+                <svg class="app__go" aria-hidden="true"><use href="#i-arrow"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+        <div class="visit__side">
+          <div class="visit__card" data-reveal style="--d:120ms">
+            <span class="visit__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg></span>
+            <h3 data-i18n="visit.hours">Horario</h3>
+            <p data-i18n="visit.hoursText">Escríbanos por WhatsApp y le confirmamos el horario del día.</p>
+            <a class="link" href="https://wa.me/50360264306?text=Buen%20d%C3%ADa%2C%20%C2%BFqu%C3%A9%20horario%20tienen%20hoy%3F" target="_blank" rel="noopener"><span data-i18n="visit.ask">Preguntar el horario</span><svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <div class="visit__card" data-reveal style="--d:220ms">
+            <span class="visit__ic" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 12h28v20H22l-8 6v-6h-4z"/><path d="M17 20h14M17 25h9"/></svg></span>
+            <h3 data-i18n="visit.contact">Contacto</h3>
+            <p><a class="link link--plain" href="https://wa.me/50360264306" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>+503 6026-4306</a></p>
+            <p><a class="link link--plain" href="https://www.facebook.com/people/Romeros-Restaurante-y-Cafe/100063767401736/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-fb"/></svg>Romeros Restaurante y Cafe</a></p>
+            <p class="visit__rate"><span class="stars stars--sm" aria-hidden="true"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg class="half"><use href="#i-star"/></svg></span><strong>4.5</strong>&nbsp;<span data-i18n="hero.rating">de nuestros clientes</span></p>
+          </div>
         </div>
       </div>
     </div>
@@ -257,6 +332,7 @@
 </main>
 
 <footer class="foot">
+  <div class="foot__art" aria-hidden="true"><svg class="foot__rows"><use href="#rows"/></svg><svg class="sprig sprig--foot"><use href="#sprig"/></svg></div>
   <div class="wrap">
     <div class="foot__top">
       <div class="lockup lockup--sm">

@@ -81,6 +81,7 @@
 }
 .hero__in { padding-top: 40px; padding-bottom: clamp(28px, 5vh, 56px); display: grid; gap: clamp(24px, 4vh, 40px); }
 .hero__title { font-size: clamp(52px, 8.2vw, 120px); line-height: 0.98; letter-spacing: -0.035em; max-width: 12ch; overflow-wrap: anywhere; }
+.hero__title, .hero__lead, .hero__facts { text-shadow: 0 1px 12px rgba(8, 12, 18, 0.45); }
 .hero__lead { margin-top: 18px; font-size: clamp(18px, 1.6vw, 21px); max-width: 44ch; line-height: 1.45; color: rgba(255, 255, 255, 0.92); }
 .hero__facts { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.88); }
 .hero__facts span { display: inline-flex; align-items: center; gap: 8px; }

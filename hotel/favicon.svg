@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Logo de muestra">
+  <rect width="64" height="64" rx="14" fill="#2c5877"/>
+  <path d="M14 38c4.5 0 4.5-3 9-3s4.5 3 9 3 4.5-3 9-3 4.5 3 9 3" fill="none" stroke="#f3f1ec" stroke-width="3" stroke-linecap="round"/>
+  <path d="M14 46c4.5 0 4.5-3 9-3s4.5 3 9 3 4.5-3 9-3 4.5 3 9 3" fill="none" stroke="#f3f1ec" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+  <circle cx="32" cy="24" r="7" fill="#f3f1ec"/>
+</svg>

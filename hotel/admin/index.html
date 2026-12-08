@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Panel de reservas · Hotel Demo</title>
+  <meta name="description" content="Panel de administración de reservas del hotel: calendario, reservas, clientes, tarifas y reportes.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3f1ec">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script>window.HD_RAIZ = "../";</script>
+  <script src="../config.js"></script>
+  <script src="../js/storage.js"></script>
+  <script src="../js/core.js"></script>
+  <script src="../js/admin.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#vista">Saltar al contenido</a>
+<div class="demo-banner" role="note" data-demo>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.2M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span>Modo demostración: los datos son de prueba y no se cobra nada.</span>
+</div>
+
+<!-- Inicio de sesión -->
+<section class="login" id="login" hidden aria-labelledby="login-titulo">
+  <form class="login__card" id="form-login" novalidate>
+    <div class="login__brand"><img data-logo src="../assets/logo.svg" alt="" width="44" height="44"><span data-nombre>Hotel Demo</span></div>
+    <h1 id="login-titulo">Panel de reservas</h1>
+    <div class="login__demo" role="note">
+      <strong>Acceso de demostración</strong>
+      <p>Usuario: <code>demo</code> · Contraseña: <code>demo</code></p>
+      <p class="muted">En producción cada empleado entra con su propio correo y contraseña (ver PRODUCCION.md).</p>
+      <button class="btn btn--ghost btn--sm" type="button" data-autollenar>Llenar con los datos de demo</button>
+    </div>
+    <div class="field">
+      <label for="l-usuario">Usuario</label>
+      <input class="input" id="l-usuario" name="usuario" autocomplete="username" autocapitalize="off" spellcheck="false" aria-describedby="e-login">
+    </div>
+    <div class="field">
+      <label for="l-clave">Contraseña</label>
+      <input class="input" id="l-clave" name="clave" type="password" autocomplete="current-password" aria-describedby="e-login">
+    </div>
+    <p class="error-text" id="e-login" role="alert"></p>
+    <button class="btn btn--block" type="submit">Entrar al panel</button>
+    <a class="link login__back" href="../">Volver al sitio del hotel</a>
+  </form>
+</section>
+
+<!-- Aplicación -->
+<div class="app" id="app" hidden>
+  <aside class="sidebar" aria-label="Menú del panel">
+    <div class="sidebar__brand"><img data-logo src="../assets/logo.svg" alt="" width="36" height="36"><span data-nombre>Hotel Demo</span></div>
+    <button class="btn btn--block sidebar__new" type="button" data-nueva>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Nueva reserva
+    </button>
+    <nav class="sidebar__nav" data-nav></nav>
+    <div class="sidebar__foot">
+      <a class="side-link" href="../" target="_blank" rel="noopener">Ver sitio público</a>
+      <button class="side-link" type="button" data-reiniciar data-demo>Reiniciar demo</button>
+      <button class="side-link" type="button" data-salir>Cerrar sesión</button>
+    </div>
+  </aside>
+
+  <header class="topbar-m">
+    <div class="topbar-m__brand"><img data-logo src="../assets/logo.svg" alt="" width="30" height="30"><span data-titulo-movil>Inicio</span></div>
+    <button class="btn btn--sm" type="button" data-nueva>
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Nueva
+    </button>
+  </header>
+
+  <main class="main" id="vista" tabindex="-1"></main>
+
+  <nav class="tabbar" aria-label="Secciones" data-tabbar></nav>
+</div>
+
+<!-- Menú "Más" en el celular -->
+<dialog class="sheet" id="dlg-mas" aria-label="Más opciones">
+  <div class="sheet__in">
+    <div class="sheet__grab" aria-hidden="true"></div>
+    <nav class="sheet__list" data-mas></nav>
+  </div>
+</dialog>
+
+<!-- Detalle / formularios -->
+<dialog class="drawer" id="dlg-panel" aria-labelledby="panel-titulo">
+  <div class="drawer__in" data-drawer></div>
+</dialog>
+
+<div class="toasts" aria-live="polite" data-toasts></div>
+</body>
+</html>

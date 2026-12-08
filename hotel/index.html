@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es" data-type="place">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hotel Demo · Reserva tu habitación en línea</title>
+  <meta name="description" content="Hotel frente al mar con diez habitaciones. Consulta disponibilidad real, elige habitación y reserva en línea con anticipo del 30 %.">
+  <meta name="page-type" content="place">
+  <meta name="site-kind" content="other">
+  <meta name="page-kind" content="place">
+  <meta name="theme-color" content="#f3f1ec">
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, Facebook). Cambia la URL al publicar en otro dominio. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Hotel Demo · Reserva tu habitación en línea">
+  <meta property="og:description" content="Diez habitaciones frente al mar. Disponibilidad real y reserva en línea con anticipo del 30 %.">
+  <meta property="og:image" content="https://solavs.github.io/Romeros-Cocina-y-Caf-/hotel/assets/share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://solavs.github.io/Romeros-Cocina-y-Caf-/hotel/">
+  <meta property="og:locale" content="es_SV">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://solavs.github.io/Romeros-Cocina-y-Caf-/hotel/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="assets/img/portada-movil.webp" media="(orientation: portrait) and (max-width: 900px)" fetchpriority="high">
+  <link rel="preload" as="image" imagesrcset="assets/img/portada-800.webp 800w, assets/img/portada-1600.webp 1600w" imagesizes="100vw" media="not ((orientation: portrait) and (max-width: 900px))" fetchpriority="high">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sitio.css">
+  <link rel="stylesheet" href="assets/motion/motion.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+  <link rel="modulepreload" href="assets/moments/moments.js"><link rel="modulepreload" href="assets/moments/lib.js"><link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+
+  <script src="config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/pagos.js" defer></script>
+  <script src="js/sitio.js" defer></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+</head>
+<body>
+<!-- Lugar: hotel pequeño. Paleta linen-harbour (fondo lino, acento azul puerto: el mar y la ropa de cama), Besley + Albert Sans, momento: frase que se ilumina palabra por palabra. -->
+<header class="nav topbar" id="topbar">
+<a class="skip" href="#contenido" data-t="skip">Saltar al contenido</a>
+<div class="demo-banner" role="note" data-demo>
+  <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.5v4.2M8 10.8v.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+  <span data-t="demo.banner">Modo demostración: los datos son de prueba y no se cobra nada.</span>
+</div>
+
+<div class="site-header" id="cabecera">
+  <div class="wrap site-header__in">
+    <a class="brand" href="#inicio" aria-label="Inicio">
+      <img class="brand__logo" data-logo src="assets/logo.svg" alt="" width="36" height="36">
+      <span class="brand__name" data-nombre>Hotel Demo</span>
+    </a>
+    <nav class="site-nav" id="menu" aria-label="Principal">
+      <a href="#habitaciones" data-t="nav.habitaciones">Habitaciones</a>
+      <a href="#servicios" data-t="nav.servicios">Servicios</a>
+      <a href="#ubicacion" data-t="nav.ubicacion">Ubicación</a>
+      <a href="#politicas" data-t="nav.politicas">Políticas</a>
+      <a href="#preguntas" data-t="nav.preguntas">Preguntas</a>
+      <a href="#contacto" data-t="nav.contacto">Contacto</a>
+      <button class="btn site-nav__book" type="button" data-abrir-reserva data-t="nav.reservar">Reservar</button>
+    </nav>
+    <div class="site-header__actions">
+      <button class="lang-btn" type="button" data-idioma aria-label="Cambiar idioma a inglés"><span data-t="idioma">English</span></button>
+      <button class="btn btn--sm site-header__book" type="button" data-abrir-reserva data-t="nav.reservar">Reservar</button>
+      <button class="icon-btn menu-btn" type="button" aria-controls="menu" aria-expanded="false" data-menu aria-label="Menú">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="l1" d="M4 8h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="l2" d="M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- Portada -->
+  <section class="hero on-photo" id="inicio" data-enter>
+    <picture class="hero__photo" data-enter-media>
+      <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/img/portada-movil.webp" width="711" height="1067">
+      <img src="assets/img/portada-1600.webp" srcset="assets/img/portada-800.webp 800w, assets/img/portada-1600.webp 1600w" sizes="100vw" alt="Piscina rodeada de palmeras y bungalós con techo de paja, montañas al fondo" width="1600" height="1067" fetchpriority="high" data-source="stand-in" data-subject="hotel pool">
+    </picture>
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <h1 class="hero__title" data-nombre>Hotel Demo</h1>
+        <p class="hero__lead" data-lema>Hotel frente al mar con diez habitaciones y desayuno servido en la terraza.</p>
+        <p class="hero__facts num" data-hechos></p>
+      </div>
+      <form class="search" id="buscador" novalidate aria-labelledby="buscador-titulo">
+        <h2 class="sr-only" id="buscador-titulo" data-t="buscar.titulo">Buscar disponibilidad</h2>
+        <div class="field search__f">
+          <label for="b-llegada" data-t="buscar.llegada">Llegada</label>
+          <input class="input" id="b-llegada" name="llegada" type="date" required>
+        </div>
+        <div class="field search__f">
+          <label for="b-salida" data-t="buscar.salida">Salida</label>
+          <input class="input" id="b-salida" name="salida" type="date" required>
+        </div>
+        <div class="field search__f search__f--n">
+          <label for="b-adultos" data-t="buscar.adultos">Adultos</label>
+          <select class="select" id="b-adultos" name="adultos"></select>
+        </div>
+        <div class="field search__f search__f--n">
+          <label for="b-ninos" data-t="buscar.ninos">Niños</label>
+          <select class="select" id="b-ninos" name="ninos"></select>
+        </div>
+        <button class="btn search__btn" type="submit" data-t="buscar.boton">Ver disponibilidad</button>
+        <p class="search__error" role="alert" data-buscar-error></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Habitaciones -->
+  <section class="section" id="habitaciones" aria-labelledby="hab-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="hab-titulo" data-t="hab.titulo">Habitaciones y precios por noche</h2>
+        <p class="section__sub" data-hab-sub aria-live="polite"></p>
+      </header>
+      <div class="rooms" data-habitaciones></div>
+    </div>
+  </section>
+
+  <!-- Frase (momento: se ilumina al pasar) -->
+  <section class="section section--surface statement" id="frase" data-moment="word-highlight" aria-labelledby="frase-titulo">
+    <div class="wrap statement__in">
+      <div class="statement__text">
+        <h2 class="sr-only" id="frase-titulo" data-t="frase.titulo">El hotel en una frase</h2>
+        <p class="statement__p mo-wh__text" data-frase></p>
+      </div>
+      <figure class="statement__photo photo-frame">
+        <img src="assets/img/detalle-800.webp" srcset="assets/img/detalle-800.webp 800w, assets/img/detalle-1600.webp 1600w" sizes="(min-width: 861px) 50vw, 100vw" alt="Almohadas blancas y una lámpara de mesa junto a la cama" width="800" height="533" loading="lazy" data-source="stand-in" data-subject="bed detail">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Servicios -->
+  <section class="section" id="servicios" aria-labelledby="serv-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="serv-titulo" data-t="serv.titulo">Servicios del hotel</h2>
+      </header>
+      <div class="services" data-servicios></div>
+      <div class="included">
+        <h3 class="included__title" data-t="serv.incluye">Incluido en tu estadía</h3>
+        <ul class="included__list" data-servicios-lista></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ubicación -->
+  <section class="section section--surface" id="ubicacion" aria-labelledby="ubi-titulo">
+    <div class="wrap location">
+      <div class="location__text">
+        <h2 id="ubi-titulo" data-t="ubi.titulo">Cómo llegar al hotel</h2>
+        <p class="location__address" data-direccion></p>
+        <p class="location__how" data-como-llegar></p>
+        <div class="location__actions">
+          <a class="btn" data-waze target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="9.5" r="2.5" fill="currentColor"/></svg>
+            <span data-t="ubi.waze">Abrir en Waze</span>
+          </a>
+          <a class="btn btn--ghost" data-maps target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5L9 4Zm0 0v13.5m6-11v13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <span data-t="ubi.maps">Abrir en Google Maps</span>
+          </a>
+        </div>
+        <p class="location__desk" data-recepcion></p>
+      </div>
+      <figure class="location__photo photo-frame">
+        <img src="assets/img/atardecer-800.webp" srcset="assets/img/atardecer-800.webp 800w, assets/img/atardecer-1600.webp 1600w" sizes="(min-width: 900px) 50vw, 100vw" alt="Edificio del hotel junto a la costa al atardecer, con piscina y camastros" width="800" height="533" loading="lazy" data-source="stand-in" data-subject="hotel by the sea">
+      </figure>
+    </div>
+  </section>
+
+  <!-- Políticas -->
+  <section class="section" id="politicas" aria-labelledby="pol-titulo">
+    <div class="wrap">
+      <header class="section__head">
+        <h2 id="pol-titulo" data-t="pol.titulo">Políticas de la reserva</h2>
+      </header>
+      <div class="policies">
+        <div class="times">
+          <div class="times__item"><span class="times__label" data-t="pol.entrada">Entrada</span><span class="times__value num" data-checkin></span></div>
+          <div class="times__item"><span class="times__label" data-t="pol.salida">Salida</span><span class="times__value num" data-checkout></span></div>
+          <figure class="times__photo photo-frame">
+            <img src="assets/img/tina-800.webp" srcset="assets/img/tina-800.webp 800w, assets/img/tina-1600.webp 1600w" sizes="(min-width: 861px) 40vw, 100vw" alt="Tina de baño exenta junto a una palmera en un baño de piedra" width="800" height="533" loading="lazy" data-source="stand-in" data-subject="hotel bathtub">
+          </figure>
+        </div>
+        <dl class="policy-list" data-politicas></dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preguntas -->
+  <section class="section section--surface" id="preguntas" aria-labelledby="faq-titulo">
+    <div class="wrap faq">
+      <div class="faq__side">
+        <h2 id="faq-titulo" data-t="faq.titulo">Preguntas frecuentes</h2>
+        <figure class="faq__photo photo-frame">
+          <img src="assets/img/bano-800.webp" srcset="assets/img/bano-800.webp 800w, assets/img/bano-1600.webp 1600w" sizes="(min-width: 861px) 40vw, 100vw" alt="Baño claro con ducha de vidrio, lavamanos doble y toallas" width="800" height="533" loading="lazy" data-source="stand-in" data-subject="hotel bathroom">
+        </figure>
+      </div>
+      <div class="faq__list" data-preguntas></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="contacto" aria-labelledby="cont-titulo">
+  <!-- Contacto -->
+    <div class="wrap contact">
+      <div class="contact__main">
+        <h2 id="cont-titulo" data-t="cont.titulo">Contacto con recepción</h2>
+        <p class="contact__text" data-t="cont.texto"></p>
+        <div class="contact__actions">
+          <button class="btn" type="button" data-abrir-reserva data-t="nav.reservar">Reservar</button>
+          <a class="btn btn--ghost" data-wa-link target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+            <span data-t="cont.whatsapp">Escribir por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+      <dl class="contact__list">
+        <div><dt data-t="cont.whatsapp">WhatsApp</dt><dd data-wa-visible></dd></div>
+        <div><dt data-t="cont.telefono">Teléfono</dt><dd data-telefono></dd></div>
+        <div><dt data-t="cont.correo">Correo</dt><dd><a class="link" data-correo></a></dd></div>
+      </dl>
+    </div>
+  <div class="wrap site-footer__in">
+    <div class="site-footer__brand">
+      <span class="brand__name" data-nombre>Hotel Demo</span>
+      <span class="site-footer__addr" data-direccion></span>
+    </div>
+    <div class="site-footer__links">
+      <a class="link" href="admin/" data-t="pie.admin">Panel de administración (demo)</a>
+      <button class="link link-btn" type="button" data-reiniciar data-demo data-t="pie.reiniciar">Reiniciar demo</button>
+    </div>
+    <p class="site-footer__credit" data-credito></p>
+  </div>
+</footer>
+
+<a class="wa-float" data-wa-float target="_blank" rel="noopener" aria-label="Escribir al hotel por WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.3 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2Zm0 17.9a8.1 8.1 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.1 8.1 0 1 1 12 20.1Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.2Z"/></svg>
+</a>
+
+<!-- Detalle de habitación -->
+<dialog class="room-dialog" id="dlg-habitacion" aria-labelledby="rd-titulo">
+  <div class="room-dialog__in" data-detalle></div>
+</dialog>
+
+<!-- Flujo de reserva -->
+<dialog class="booking" id="dlg-reserva" aria-labelledby="bk-titulo">
+  <div class="booking__shell">
+    <header class="booking__top">
+      <div class="booking__title-row">
+        <h2 class="booking__title" id="bk-titulo"></h2>
+        <button class="icon-btn" type="button" data-cerrar-reserva aria-label="Cerrar reserva">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <ol class="steps" data-pasos></ol>
+      <p class="steps-mobile num" data-paso-movil></p>
+      <div class="steps-bar" aria-hidden="true"><span data-paso-barra></span></div>
+    </header>
+    <div class="booking__body">
+      <form class="booking__main" id="form-reserva" novalidate>
+        <div class="booking__panel" data-panel tabindex="-1"></div>
+      </form>
+      <aside class="summary" data-resumen aria-labelledby="sum-titulo"></aside>
+    </div>
+    <footer class="booking__foot" data-pie>
+      <button class="summary-toggle" type="button" data-resumen-toggle aria-expanded="false">
+        <span class="summary-toggle__label" data-t="res.total">Total</span>
+        <span class="summary-toggle__value num" data-total-movil></span>
+        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 6.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      </button>
+      <div class="booking__nav">
+        <button class="btn btn--ghost" type="button" data-atras data-t="res.atras">Atrás</button>
+        <button class="btn" type="button" data-siguiente data-t="res.continuar">Continuar</button>
+      </div>
+    </footer>
+  </div>
+</dialog>
+
+<div class="toasts" aria-live="polite" data-toasts></div>
+</body>
+</html>
